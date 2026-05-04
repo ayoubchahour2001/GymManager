@@ -1,0 +1,45 @@
+version: '3.9'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: gym_db
+    ports:
+      - "3309:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root1234}
+      MYSQL_DATABASE: ${DB_NAME:-gym_manager}
+      MYSQL_USER: ${DB_USER:-gym_admin}
+      MYSQL_PASSWORD: ${DB_PASS:-gym1234}
+    volumes:
+      - gym_db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - gym_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+
+  app:
+    build: .
+    container_name: gym_app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - gym_network
+
+volumes:
+  gym_db_data:
+
+networks:
+  gym_network:
+    driver: bridge

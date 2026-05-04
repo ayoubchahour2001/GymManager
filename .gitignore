@@ -1,0 +1,15 @@
+# Entorno — NUNCA subir al repositorio
+.env
+
+# Archivos de diagnóstico y prueba
+public/debug.php
+public/test-db.php
+
+# Sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Dependencias
+/vendor/
+node_modules/
