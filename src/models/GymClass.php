@@ -6,7 +6,7 @@ class GymClass extends Model
 {
     public function getAll(bool $activeOnly = false, int $offset = 0, int $limit = 20): array
     {
-        $where = $activeOnly ? 'WHERE c.active = 1 AND c.schedule >= NOW()' : '';
+        $where = $activeOnly ? 'WHERE active = 1 AND schedule >= NOW()' : '';
         $result = $this->query(
             "SELECT * FROM view_classes_detail $where ORDER BY schedule ASC LIMIT ? OFFSET ?",
             [$limit, $offset], 'ii'

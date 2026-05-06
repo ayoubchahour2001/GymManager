@@ -1,8 +1,4 @@
 <?php
-/**
- * Seeder — ejecutar dentro del contenedor:
- * docker exec gym_app php /var/www/html/database/seeder.php
- */
 
 require_once __DIR__ . '/../src/config/app.php';
 
@@ -17,7 +13,7 @@ $db->query("DELETE FROM trainers");
 $db->query("DELETE FROM users WHERE user_id > 1");
 $db->query("ALTER TABLE users AUTO_INCREMENT = 2");
 
-// Actualizar hash del admin (user_id = 1)
+
 $stmt = $db->prepare('UPDATE users SET password_hash = ? WHERE user_id = 1');
 $stmt->bind_param('s', $pass);
 $stmt->execute();
@@ -25,11 +21,11 @@ echo "Password admin actualizado.\n";
 
 echo "Tablas limpiadas.\n";
 
-// ─── Entrenadores ──────────────────────────────────────────
+// ─── Entrenadores 
 $trainers = [
-    [2, 'Carlos Mendoza', 'carlos@gymmanager.com', '611000001'],
-    [2, 'Laura Sánchez',  'laura@gymmanager.com',  '611000002'],
-    [2, 'Marcos Jiménez', 'marcos@gymmanager.com', '611000003'],
+    [2, 'Ander Duran Albiz', 'ander@gymmanager.es', '61201450'],
+    [2, 'Maider Ibarra Ariño',  'maide@gymmanager.esr',  '61301451'],
+    [2, 'Ayoub Chahour', 'marcos@gymmanager.es', '61301452'],
 ];
 
 foreach ($trainers as [$role, $name, $email, $phone]) {
@@ -55,9 +51,9 @@ foreach ($profiles as [$uid, $spec, $bio, $exp]) {
 
 // ─── Clientes ──────────────────────────────────────────────
 $clients = [
-    [3, 'Ana García',  'ana@cliente.com',   '622000001'],
-    [3, 'Pedro Ruiz',  'pedro@cliente.com', '622000002'],
-    [3, 'María López', 'maria@cliente.com', '622000003'],
+    [3, 'Raul',  'raul@cliente.com',   '622000001'],
+    [3, 'Federico',  'fede@cliente.com', '622000002'],
+    [3, 'Claudio', 'claudio@cliente.com', '622000003'],
 ];
 
 foreach ($clients as [$role, $name, $email, $phone]) {
@@ -89,9 +85,9 @@ foreach ($classes as [$tid, $name, $desc, $cap, $dur, $days, $loc]) {
 }
 
 // ─── Reservas ─────────────────────────────────────────────
-// Ana (user 5): clase 1 y 3
-// Pedro (user 6): clase 2 y 4
-// María (user 7): clase 5
+// ander (user 5): clase 1 y 3
+// maider (user 6): clase 2 y 4
+// ayoub (user 7): clase 5
 $reservations = [[5,1],[5,3],[6,2],[6,4],[7,5]];
 
 foreach ($reservations as [$uid, $cid]) {
@@ -125,4 +121,6 @@ echo "────────────────────────�
 echo "Credenciales (todas con: Admin1234!)\n";
 echo "  admin@gymmanager.com  → Admin\n";
 echo "  carlos@gymmanager.com → Entrenador\n";
-echo "  ana@cliente.com       → Cliente\n";
+echo "  fede@cliente.com       → Cliente\n";
+echo "  ander@gymmanager.com → Entrenador\n";
+echo "  claudio@cliente.com       → Cliente\n";

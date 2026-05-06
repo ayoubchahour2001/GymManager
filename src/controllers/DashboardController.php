@@ -6,21 +6,22 @@ class DashboardController
 {
     public function index(): void
     {
-        requireLogin();
+        requireLogin(); // Asegura que el usuario esté autenticado antes de acceder al dashboard
 
-        $role = $_SESSION['role'] ?? 'client';
+        $role = $_SESSION['role'] ?? 'client'; // Obtiene el rol o asigna 'client' por defecto
 
         if ($role === 'admin') {
-            $this->adminDashboard();
+            $this->adminDashboard(); // Redirige al dashboard de admin
         } elseif ($role === 'trainer') {
-            $this->trainerDashboard();
+            $this->trainerDashboard(); // Redirige al dashboard de entrenador
         } else {
-            $this->clientDashboard();
+            $this->clientDashboard(); // Redirige al dashboard de cliente
         }
     }
 
     private function adminDashboard(): void
     {
+        // Se instancian los modelos necesarios (podría mejorarse con inyección de dependencias)
         $userModel        = new User();
         $classModel       = new GymClass();
         $reservationModel = new Reservation();
@@ -47,9 +48,12 @@ class DashboardController
         $reservationModel = new Reservation();
 
         $trainer       = $trainerModel->findByUserId($userId);
-        $trainerId     = $trainer['trainer_id'] ?? 0;
+        $trainerId     = $trainer['trainer_id'] ?? 0; // Si no existe trainer, usa 0 (podría ocultar errores)
         $myClasses     = $classModel->getByTrainer($trainerId);
+
+        // Filtra solo clases futuras comparando fechas (mejor hacerlo en DB para rendimiento)
         $upcoming      = array_values(array_filter($myClasses, fn($c) => strtotime($c['schedule']) > time()));
+
         $recentBooks   = $reservationModel->getRecentByTrainer($trainerId, 5);
         $totalStudents = $reservationModel->countByTrainer($trainerId);
 
@@ -71,6 +75,7 @@ class DashboardController
         $paymentModel     = new Payment();
         $classModel       = new GymClass();
 
+        // Obtiene datos del cliente: clases, reservas y pagos
         $upcomingClasses  = $reservationModel->getUpcomingByUser($userId, 3);
         $myReservations   = $reservationModel->getByUser($userId);
         $myPayments       = $paymentModel->getByUser($userId);

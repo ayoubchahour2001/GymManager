@@ -38,7 +38,7 @@ CREATE TABLE users (
 -- Admin por defecto (password: Admin1234!)
 INSERT INTO users (role_id, name, email, password_hash) VALUES
 (1, 'Administrador', 'admin@gymmanager.com',
- '$2y$12$eImiTXuWVxfM37uY4JANjueyDUMBJNFcYFLMKaGo7W06RjHJN7r.e');
+ '$2y$12$Efs/78.Ej0msa53ThSoBW.JfnASJNBIkI9Rg3cHMNPAkg6Z1Q.A9K');
 
 -- ─────────────────────────────────────────
 -- TABLA: trainers
@@ -186,7 +186,7 @@ SELECT
     u.name             AS trainer_name,
     t.specialization,
     COUNT(r.reservation_id) AS reservations_count,
-    GetAvailableSpots(c.class_id) AS available_spots
+    GREATEST(0, c.capacity - COUNT(r.reservation_id)) AS available_spots
 FROM classes c
 JOIN trainers t ON c.trainer_id = t.trainer_id
 JOIN users u    ON t.user_id    = u.user_id

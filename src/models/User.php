@@ -52,7 +52,7 @@ class User extends Model
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         $this->execute(
             'INSERT INTO users (name, email, password_hash, role_id, phone) VALUES (?, ?, ?, ?, ?)',
-            [$name, $email, $hash, $roleId, $phone], 'sssiss'
+            [$name, $email, $hash, $roleId, $phone], 'sssis'
         );
         return $this->lastInsertId();
     }
