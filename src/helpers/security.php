@@ -18,6 +18,7 @@ function requireRole(string ...$roles): void
 {
     requireLogin();
     if (!in_array($_SESSION['role'] ?? '', $roles, true)) {
+        Logger::accessDenied($_SERVER['REQUEST_URI'] ?? '/', $roles);
         http_response_code(403);
         view('errors/403');
         exit;
@@ -51,6 +52,7 @@ function verifyCsrf(): void
 {
     $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+        Logger::csrfViolation($_SERVER['REQUEST_URI'] ?? '/');
         http_response_code(403);
         die('CSRF token inválido');
     }

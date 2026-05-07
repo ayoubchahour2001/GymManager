@@ -42,8 +42,10 @@ class AuthController
                 $_SESSION['name']    = $user['name'];
                 $_SESSION['email']   = $user['email'];
                 $_SESSION['role']    = $user['role'];
+                Logger::loginSuccess((int)$user['user_id'], $user['email'], $user['role']);
                 redirect('/dashboard');
             }
+            Logger::loginFailed($email);
             $errors[] = 'Credenciales incorrectas.';
         }
 
@@ -94,6 +96,7 @@ class AuthController
             $_SESSION['name']    = $name;
             $_SESSION['email']   = $email;
             $_SESSION['role']    = $roleName;
+            Logger::registered($userId, $email, $roleName);
             flash('success', '¡Bienvenido! Tu cuenta ha sido creada.');
             redirect('/dashboard');
         }
@@ -111,6 +114,9 @@ class AuthController
 
     public function logout(): void
     {
+        $userId = (int)($_SESSION['user_id'] ?? 0);
+        $role   = (string)($_SESSION['role']    ?? 'guest');
+        Logger::logout($userId, $role);
         session_destroy();
         redirect('/auth/login');
     }

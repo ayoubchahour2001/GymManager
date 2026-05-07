@@ -25,7 +25,7 @@ abstract class Model
             $stmt->execute();
             return $stmt->get_result();
         } catch (\mysqli_sql_exception $e) {
-            error_log('DB query error: ' . $e->getMessage() . ' | SQL: ' . $sql);
+            Logger::dbQueryError($e->getMessage(), $sql);
             throw new RuntimeException('Error de base de datos: ' . $e->getMessage(), 0, $e);
         }
     }
@@ -44,7 +44,7 @@ abstract class Model
             $stmt->execute();
             return $stmt->affected_rows;
         } catch (\mysqli_sql_exception $e) {
-            error_log('DB execute error: ' . $e->getMessage() . ' | SQL: ' . $sql);
+            Logger::dbQueryError($e->getMessage(), $sql);
             throw new RuntimeException('Error de base de datos: ' . $e->getMessage(), 0, $e);
         }
     }

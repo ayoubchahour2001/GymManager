@@ -5,8 +5,11 @@
 public/debug.php
 public/test-db.php
 
+# Logs — ignorar archivos y subdirectorios con fechas, conservar la carpeta
+logs/*/
+logs/*.log
+
 # Sistema
-*.log
 .DS_Store
 Thumbs.db
 

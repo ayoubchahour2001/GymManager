@@ -49,6 +49,9 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+// Inicializar logger (autoload resuelve Logger.php desde helpers/)
+Logger::init();
+
 // Cargar helpers y base de datos
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/../helpers/security.php';

@@ -20,6 +20,16 @@ RUN echo '<Directory /var/www/html/public>\n\
     && a2enconf gym
 
 COPY . /var/www/html/
-RUN chown -R www-data:www-data /var/www/html
+RUN chown -R www-data:www-data /var/www/html \
+    && mkdir -p /var/www/html/logs \
+    && chown www-data:www-data /var/www/html/logs \
+    && chmod 775 /var/www/html/logs
+
+# Entrypoint re-applies logs permissions at runtime (bind mount overrides build-time chown)
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["apache2-foreground"]
 
 EXPOSE 80

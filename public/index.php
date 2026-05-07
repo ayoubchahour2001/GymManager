@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/config/app.php';
 
+// ─── HTTP logging middleware ─────────────────────────────
+// Runs after the response is sent so the real status code is captured
+register_shutdown_function(static function (): void {
+    Logger::logRequest(http_response_code() ?: 200);
+    Logger::fatalShutdown();
+});
+
 // ─── Router simple ──────────────────────────────────────
 $uri    = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'];

@@ -1389,33 +1389,33 @@ footer {
   <div class="container">
     <div class="about-grid">
       <div class="about-text reveal">
-        <div class="tag">Sobre el proyecto</div>
+        <div class="tag">Sobre el Gym</div>
         <h2>Construido con<br><span class="gradient-text">tecnología real</span></h2>
-        <p>GymManager es una aplicación web completa desarrollada con PHP 8, MySQL y Docker, cumpliendo los estándares del módulo MF0492_3 y lista para producción en AWS.</p>
-        <p>Cada decisión técnica está pensada para la escalabilidad, la seguridad y la facilidad de mantenimiento a largo plazo.</p>
+        <p>GymManager es un gimnasio moderno que ofrece entrenamiento de fuerza, cardio y clases dirigidas, </p>
+        <p>con planes personalizados y seguimiento del progreso de los usuarios.</p>
         <ul class="about-list">
-          <li>Arquitectura MVC con separación estricta de responsabilidades</li>
-          <li>Base de datos en 3FN con procedimientos almacenados</li>
-          <li>Desplegada en contenedores Docker sobre AWS RDS</li>
-          <li>Control de versiones con Git y ramas por funcionalidad</li>
+          <li>Entrenamiento de fuerza y musculación</li>
+          <li>Programas de pérdida de peso</li>
+          <li>Planes personalizados de fitness</li>
+          <li>Control de asistencia al gimnasio</li>
         </ul>
       </div>
       <div class="about-visual reveal reveal-delay-2">
         <div class="about-card">
-          <div class="about-card-num">6</div>
-          <div class="about-card-label">Tablas de base de datos</div>
+          <div class="about-card-num">+100</div>
+          <div class="about-card-label">Entrenadores</div>
         </div>
         <div class="about-card">
-          <div class="about-card-num">3FN</div>
-          <div class="about-card-label">Normalización completa</div>
+          <div class="about-card-num">+5</div>
+          <div class="about-card-label">Tipos de clases dirigidas con planificación semanal</div>
         </div>
         <div class="about-card">
           <div class="about-card-num">100%</div>
-          <div class="about-card-label">Consultas parametrizadas</div>
+          <div class="about-card-label">Seguimiento de progreso de usuarios</div>
         </div>
         <div class="about-card">
-          <div class="about-card-num">PHP 8</div>
-          <div class="about-card-label">Backend moderno y tipado</div>
+          <div class="about-card-num">100%</div>
+          <div class="about-card-label">Planes personalizados de fitness</div>
         </div>
       </div>
     </div>
@@ -1596,11 +1596,11 @@ footer {
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 GymManager · Proyecto MF0492_3</span>
+      <span>© 2026 GymManager · Proyecto MF0492_3 - CHAHOUR AYOUB</span>
       <div class="footer-bottom-links">
         <a href="#">Privacidad</a>
         <a href="#">Términos</a>
-        <a href="#">GitHub</a>
+        <a href="https://github.com/ayoubchahour2001/GymManager">GitHub</a>
       </div>
     </div>
   </div>

@@ -22,7 +22,7 @@ class Database
         $conn = new mysqli($host, $user, $pass, $db, $port);
 
         if ($conn->connect_error) {
-            error_log('DB connection error: ' . $conn->connect_error);
+            Logger::dbConnectionFailed($conn->connect_error);
             http_response_code(500);
             die(json_encode(['error' => 'Database connection failed']));
         }
