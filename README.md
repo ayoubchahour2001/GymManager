@@ -103,3 +103,5 @@ gym-manager/
 - `session_regenerate_id()` en login
 - Cookies de sesión con `httponly` y `samesite=Lax`
 - Control de acceso por rol en cada controlador
+
+-Listo
